@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Undercover</title>
+<meta name="theme-color" content="#09090B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Undercover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090B;--card:#18181B;--bd:rgba(255,255,255,.1);--tx:#F4F4F5;--mu:#A1A1AA;--v:#A855F7;--r:#EC4899;--l:#A3E635;--c:#06B6D4;--o:#F97316;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Outfit,system-ui,sans-serif;font-weight:500}
+body{min-height:100%;background:radial-gradient(600px 300px at 80% -5%,#A855F733,transparent),radial-gradient(500px 300px at 0 100%,#06B6D422,transparent),var(--bg)}
+#app{max-width:480px;margin:auto;padding:18px 16px 40px}
+h1,h2,h3{font-weight:800;margin:0 0 10px;letter-spacing:-.02em}h1{font-size:42px;line-height:1}h2{font-size:26px}h3{font-size:17px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:0 0 12px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:800 17px Outfit,sans-serif;color:#fff;background:linear-gradient(90deg,var(--v),var(--r));box-shadow:0 0 24px #A855F755;cursor:pointer;margin:0 0 10px}
+.btn.g{background:var(--card);border:1px solid var(--bd);box-shadow:none}.btn.l{background:linear-gradient(90deg,var(--l),var(--c));color:#09090B}.btn:disabled{opacity:.35}
+.btn.s{display:inline-block;width:auto;padding:9px 14px;font-size:14px}
+input[type=text]{width:100%;background:#09090B;border:1px solid var(--bd);border-radius:12px;padding:13px;color:var(--tx);font:500 16px Outfit}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.wr{flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background-size:cover;background-position:center;flex:none;box-shadow:0 0 14px var(--c);border:2px solid var(--c)}
+.av.b{width:96px;height:96px;font-size:50px;margin:10px auto;box-shadow:0 0 34px var(--v);border-color:var(--v)}
+.chip{padding:8px 13px;border-radius:99px;border:1px solid var(--bd);background:#09090B;color:var(--mu);font:500 14px Outfit;cursor:pointer}
+.chip.on{color:#09090B;background:var(--l);border-color:var(--l)}
+.pl{cursor:pointer;border:1px solid var(--bd);border-radius:14px;padding:8px;background:#09090B}.pl.on{border-color:var(--l);box-shadow:0 0 14px #A3E63555}
+.ctr button{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:#09090B;color:var(--tx);font:800 20px Outfit}
+.mu{color:var(--mu);font-size:14px}.c{text-align:center}
+.word{font-size:40px;font-weight:800;color:var(--l);text-shadow:0 0 30px #A3E63588;margin:24px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.grid .pl{text-align:center;font-size:14px}.grid .av{margin:0 auto 6px}
+.cur{border-color:var(--r)!important;box-shadow:0 0 20px #EC489966}.dead{opacity:.35;text-decoration:line-through}
+.cf{position:fixed;top:-20px;font-size:26px;animation:f 3s linear forwards;pointer-events:none}@keyframes f{to{transform:translateY(110vh) rotate(540deg)}}
+.md{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:9}.md .card{max-width:340px;width:100%}
+</style></head><body><div id="app"></div>
+<script>
+const W={"tout-facile":"Chien/Chat,Guitare/Piano,Plage/Piscine,Pomme/Poire,Train/Avion,Soleil/Lune,Football/Rugby",
+"tout-moyen":"Croissant/Pain au chocolat,Netflix/Cinéma,Café/Thé,Voiture/Moto,Facebook/Instagram,Maison/Appartement,Pizza/Burger",
+"tout-difficile":"Cimetière/Morgue,Jalousie/Envie,Tatouage/Cicatrice,Mensonge/Tromperie,Rivière/Fleuve,Colère/Rage,Manteau/Veste",
+"soiree-facile":"Tequila/Vodka,Bière/Cidre,Mojito/Margarita,Karaoké/Blind test,Champagne/Prosecco,Chips/Cacahuètes,Pastis/Ricard",
+"soiree-moyen":"Gueule de bois/Black-out,Shot/Cocktail,Apéro/Barbecue,Festival/Concert,Pinte/Demi,Beer pong/Flip cup,DJ/Chanteur",
+"soiree-difficile":"Boîte de nuit/Bar dansant,Ivre/Éméché,Rhum/Whisky,Cuite/Beuverie,Soirée/Fête,Gueule de bois/Migraine,Vestiaire/Consigne",
+"pimente-facile":"Tinder/Bumble,Baiser/Câlin,Lingerie/Pyjama,Séduction/Drague,Menottes/Corde,Rencard/Date,Massage/Caresse",
+"pimente-moyen":"Flirt/Drague,Strip-tease/Danse sensuelle,Fantasme/Rêve,Hôtel/Motel,Crush/Béguin,Cuir/Latex,Bougies/Huile de massage",
+"pimente-difficile":"Plan cul/Sexfriend,Amant/Aventure,Libertin/Échangiste,Désir/Envie,Sensuel/Sexy,Coquin/Osé,Pudeur/Timidité"};
+const PAIRS=[];let _i=1;for(const k in W){const[t,d]=k.split("-");W[k].split(",").forEach(p=>{const[a,b]=p.split("/");PAIRS.push({id:_i++,wordA:a,wordB:b,difficulty:d,theme:t})})}
+const X={"pimente-facile":"Missionnaire/Levrette,Menottes/Bandeau,Fouet/Cravache,Fessée/Claque,Suçon/Morsure,Sextoy/Vibromasseur,Préservatif/Pilule,Strip-tease/Lap dance,Nudes/Sexto,Préliminaires/Câlins,Film X/Série érotique,Sex shop/Boutique de lingerie,Lingerie/String,Talons/Bottes,Cuir/Latex,Déguisement/Costume d'infirmière,Infirmière/Policière,Plan à trois/Orgie,Voyeur/Exhibitionniste,Baiser/Bisou,Love hotel/Motel,Jacuzzi/Bain moussant,Champagne/Chantilly,Fraise/Chocolat fondu,Bougies/Encens,Huile/Gel,Soumis/Dominant,Collier/Laisse,Bâillon/Masque,Martinet/Paddle,Corde/Chaînes,Cire/Glaçon,Pole dance/Strip,Webcam/Visio coquine,OnlyFans/Snapchat,Grindr/Happn,Meetic/Adopte un mec,Orgasme/Extase,Gémissements/Soupirs,Nuit torride/Nuit câline,Lit/Canapé,Douche/Baignoire,Voiture/Ascenseur,Plage naturiste/Camping naturiste,Sauna/Hammam,Boxer/Slip,Soutien-gorge/Bustier,Porte-jarretelles/Bas résille,Rouge à lèvres/Gloss,Parfum/Eau de toilette",
+"pimente-moyen":"Cuillère/Andromaque,Amazone/Lotus,Brouette/Pont,Kamasutra/Tantra,Jeux de rôle/Cosplay,Safe word/Mot de code,Dominatrice/Maîtresse,Shibari/Bondage,Cire chaude/Plumeau,Donjon/Chambre rouge,Vinyle/Skaï,Plug/Boule de geisha,Cockring/Bague vibrante,Gode/Stimulateur,Lubrifiant/Huile de massage,Fétichisme/Kink,Pieds/Chaussures,Uniforme/Tenue de soubrette,Domination/Soumission,Humiliation/Taquinerie,Masochiste/Sadique,Pervers/Coquin,Maso/Sado,Cagoule/Masque de loup,Menottes en peluche/Menottes en métal,Strip poker/Action vérité,Jeu de la bouteille/Cartes coquines,Dirty talk/Messages coquins,Sexto/Appel vidéo coquin,Massage tantrique/Massage érotique,Coup d'un soir/Aventure,Libertin/Swinger,Club libertin/Soirée privée,Cabine d'essayage/Toilettes,Voyeurisme/Exhibitionnisme,Escort/Gigolo,Cam girl/Streameuse,Amant/Maîtresse,Chaud lapin/Dragueur,Tromper/Mentir,Ex/Crush,Dessous/Sous-vêtements,Tanga/Culotte,Corset/Guêpière,Position du 69/Position du lotus,Levrette/Chevauchée,Sodomie/Fantasme interdit,Orgie/Partouze,Gang bang/Plan à quatre,Hickey/Marque sur le cou,Après-midi coquin/Sieste coquine",
+"pimente-difficile":"Orgasme/Jouissance,Désir/Excitation,Sensuel/Érotique,Sexy/Aguicheur,Coquin/Libertin,Provocant/Aguicheuse,Amant/Gigolo,Dominant/Autoritaire,Soumis/Docile,Pudeur/Réserve,Fessée/Tape,Menotte/Entrave,Cravache/Badine,Bâillon/Muselière,Jeu de rôle/Mise en scène,Plan d'un soir/Coup d'un soir,Friends with benefits/Relation libre,Polyamour/Libertinage,Relation ouverte/Couple échangiste,Strip-tease/Effeuillage,Lap dance/Burlesque,Séduire/Charmer,Allumer/Aguicher,Chaleur/Tension sexuelle,Caresse/Effleurement,Frisson/Chair de poule,Gémir/Soupirer,Murmurer/Susurrer,Nuque/Cou,Baiser fougueux/Baiser langoureux,Lèvres/Bouche,Morsure/Mordillement,Suçon/Marque d'amour,Torse nu/Peau nue,Nu/Dénudé,Nudiste/Naturiste,Lingerie fine/Dessous chics,Porte-jarretelles/Jarretière,Dentelle/Satin,Talons aiguilles/Escarpins,Latex/Caoutchouc,Boule de geisha/Œuf vibrant,Missionnaire/Face à face,Levrette/Doggy,Lubrifiant/Gel intime,Plaisir solitaire/Auto-plaisir,Jouet/Gadget,Fouet/Martinet,Fantasme/Désir secret,Pimenter/Épicer",
+"tout-facile":"Pizza/Pâtes,Vache/Mouton,Lion/Tigre,Banane/Orange,Vélo/Trottinette,Pluie/Neige,Médecin/Infirmier,Boulanger/Pâtissier,Paris/Londres,Hiver/Été,Montagne/Mer,Livre/Film,Stylo/Crayon,Table/Chaise,Chaussette/Chaussure,Ski/Snowboard,Tennis/Ping-pong,Basket/Handball,Harry Potter/Star Wars,Mario/Sonic,Mickey/Donald,Bus/Tram,Hôpital/Clinique,École/Collège,Cinéma/Théâtre,Gâteau/Tarte,Glace/Sorbet,Chocolat/Caramel,Pirate/Cowboy,Girafe/Éléphant",
+"tout-moyen":"Ordinateur/Tablette,Zara/H&M,Uber/Taxi,Spotify/Deezer,TikTok/Reels,Marseille/Nice,Mozart/Beethoven,McDo/Burger King,Jean/Pantalon,Boxe/Judo,Piscine/Lac,Camping/Randonnée,Cuisinier/Chef,Facteur/Livreur,Plombier/Électricien,Avocat/Juge,Dentiste/Orthodontiste,Sandwich/Panini,Crêpe/Gaufre,Coca/Pepsi,Nutella/Confiture,Pull/Gilet,Montre/Bracelet,Lunettes/Lentilles,Mariage/Pacs",
+"tout-difficile":"Rire/Sourire,Peur/Angoisse,Tristesse/Mélancolie,Fierté/Orgueil,Courage/Bravoure,Amitié/Camaraderie,Amour/Passion,Ruse/Malice,Cadeau/Présent,Étang/Mare,Colline/Butte,Forêt/Bois,Cabane/Chalet,Vacances/Congés,Salaire/Revenu,Dispute/Querelle,Pardon/Excuse,Rêve/Cauchemar,Sieste/Somme,Bavarder/Papoter,Ruisseau/Torrent,Océan/Mer,Brouillard/Brume,Orage/Tempête,Humour/Ironie",
+"soiree-facile":"Whisky/Cognac,Gin/Rhum,Bière blonde/Bière brune,Vin rouge/Vin blanc,Shot de tequila/Shot de vodka,Cocktail/Mocktail,Danse/Slow,Playlist/Radio,Enceinte/Casque,Barman/Serveur,Videur/Vigile,Cendrier/Briquet,Kebab/Tacos,Chicha/Cigarette,Confettis/Serpentins,Ballon/Guirlande,Karaoké/Chorale,Pyjama party/Soirée film,Barbecue/Plancha,Piscine party/Plage party,Gin tonic/Vodka Redbull,Glaçons/Paille,Tireuse/Fût",
+"soiree-moyen":"Spritz/Mojito,Sangria/Vin chaud,Piña colada/Daiquiri,Jägermeister/Get 27,Verre/Gobelet,Pichet/Bouteille,Open bar/Happy hour,Afterwork/Apéro,Ibuprofène/Doliprane,Vomi/Malaise,Noctilien/Taxi,File d'attente/Liste d'invités,Tabouret/Banquette,Toilettes/Fumoir,Piste de danse/Dancefloor,Cabine DJ/Scène,Techno/Électro,Rap/Hip-hop,Rave/Free party,Mariage/Anniversaire,EVG/Soirée étudiante,Soirée déguisée/Bal masqué,Chaperon/Bouncer",
+"soiree-difficile":"Pompette/Saoul,Ivre mort/Bourré,Lendemain/Surlendemain,Digestif/Apéritif,Cidre/Poiré,Vodka/Aquavit,Bourbon/Scotch,Rhum/Cachaça,Liqueur/Crème,Cocktail/Long drink,Boîte/Club,Bar à cocktails/Speakeasy,Rooftop/Terrasse,Lounge/Salon,Soirée mousse/Soirée blanche,Teuf/Fiesta,Réveillon/Nouvel An,Soirée/Veillée,Tournée/Rond,Santé/Tchin,Trinquer/Boire un coup,Beuverie/Soûlerie,Gueule de bois/Descente"};
+for(const k in X){const[t,d]=k.split("-");X[k].split(",").forEach(p=>{const[a,b]=p.split("/");PAIRS.push({id:_i++,wordA:a,wordB:b,difficulty:d,theme:t})})}
+const Y={"pimente-facile":"Pornhub/YouPorn,Film X/Hentai,Cougar/MILF,Sodomie/Fellation,Cunnilingus/Fellation,69/Gorge profonde,Éjaculation/Orgasme,Masturbation/Branlette,Branlette/Cravate de notaire,Sextape/Selfie nu,Seins/Fesses,Gode-ceinture/Gode,Capote/Préservatif,Pipe/Cunni,Nympho/Obsédé,Pornstar/Actrice X,Casting X/Tournage,Sexcam/Chat rose,Minitel rose/Téléphone rose,Peep show/Sex shop,Poupée gonflable/Sextoy,Viagra/Pilule bleue,Érection/Trique,Maillot intégral/Ticket de métro,Bite/Chatte,Poil/Rasoir,Ménage à trois/Plan à quatre,Gémir/Crier,Tromper/Se faire choper",
+"pimente-moyen":"Cowgirl/Cowgirl inversée,Andromaque/Amazone,Lotus/Papillon,Éléphant/Chandelier,Doggy/Levrette,Facial/Cum shot,Creampie/Éjaculation interne,Squirt/Fontaine,Pegging/Gode-ceinture,Fisting/Plug géant,Pieds nus/Chatouilles,Cuckold/Candauliste,Triolisme/Plan à trois,Gang bang/Bukkake,Gloryhole/Cabine de peep show,Dogging/Cruising,Swingers/Cuckolds,Bondage/Shibari,Hentai/Yaoi,BDSM/SM,Domina/Dominatrice,Docteur coquin/Infirmière coquine,Partouze/Orgie,Point G/Clitoris,Prostate/Point P,Anulingus/Rimming,Footjob/Handjob,Branlette espagnole/Fellation,Sucer/Tailler une pipe,Latex/Fétichisme du latex,Gorge profonde/Deep throat,Chevauchée/Position de l'amazone,Chandelier/Brouette,Éjaculation/Giclée,Sextoy/Plug vibrant",
+"pimente-difficile":"Fétichisme/Paraphilie,Exhibition/Voyeurisme,Candaulisme/Cuckolding,Foot fetish/Podophilie,Dominatrice/Mistress,Maître/Daddy,Daddy/Sugar daddy,Sugar baby/Escort,Edging/Orgasm control,Orgasm denial/Chasteté,Cage de chasteté/Ceinture de chasteté,Humiliation/Dégradation,Spanking/Fessée,Fessée/Flagellation,Flagellation/Fouet,Suspension/Shibari,Cire/Goutte de cire,Clamps/Pinces à seins,Pinces à seins/Pinces à linge,Cagoule/Masque en cuir,Gag/Bâillon boule,Pet play/Puppy play,Rope/Corde de jute,Tickling/Chatouilles,Pornographie/Érotisme,Érotisme/Obscénité,Hentai/Ecchi,Vanille/Kinky,Switch/Dominant,Subdrop/Aftercare,Cunnilingus/Anulingus,Éjaculation précoce/Panne,Squirting/Éjaculation féminine,Tantra/Kamasutra,Lubrifiant à l'eau/Lubrifiant silicone,Plug anal/Bijou anal,Gode/Dildo,Cock ring/Anneau pénien,Masturbateur/Fleshlight,Sextoy connecté/Sextoy vibrant"};
+for(const k in Y){const[t,d]=k.split("-");Y[k].split(",").forEach(p=>{const[a,b]=p.split("/");PAIRS.push({id:_i++,wordA:a,wordB:b,difficulty:d,theme:t})})}
+for(let i=PAIRS.length;i--;)if(PAIRS[i].theme=="pimente")PAIRS.splice(i,1);
+const Z={"pimente-facile":"Pornhub/YouPorn,Fellation/Cunnilingus,Levrette/Missionnaire,Sodomie/Gorge profonde,Masturbation/Orgasme,Gode/Vibromasseur,Capote/Pilule,Sextape/Nudes,Strip-tease/Lap dance,Plan à trois/Orgie,Cougar/MILF,Sex shop/Peep show,Poupée gonflable/Sextoy,Viagra/Pilule bleue,Érection/Éjaculation,Seins/Fesses,Bite/Chatte,Branlette/Pipe,Film X/Pornstar,Menottes/Fouet,Soumis/Dominant,Dominatrice/Soumise,Bondage/BDSM,Sexcam/Webcam coquine,Tinder/Grindr,OnlyFans/Pornhub,Club libertin/Sauna libertin,Massage érotique/Massage final,Prostituée/Escort,Gigolo/Escort,Branlette espagnole/Pipe,69/Levrette,Vagin/Anus,Clitoris/Point G,Prostate/Testicules,Sperme/Cyprine,Préliminaires/Sexe oral,Lubrifiant/Préservatif,Plan cul/Coup d'un soir,Fessée/Gifle,Orgasme/Jouissance,Sextoy/Plug anal,Nudes/Dick pic,Cam girl/Actrice X,Strip club/Club libertin,Sexto/Sextape,Poils pubiens/Maillot intégral,Nymphomane/Obsédé sexuel",
+"pimente-moyen":"Cowgirl/Missionnaire,Position du lotus/Position de la cuillère,Brouette/Levrette,Facial/Éjaculation,Creampie/Facial,Squirt/Orgasme,Fisting/Sodomie,Pegging/Gode-ceinture,Cuckold/Triolisme,Gang bang/Bukkake,Gloryhole/Peep show,Dogging/Échangisme,Hentai/Yaoi,Docteur coquin/Infirmière coquine,Partouze/Orgie,Point G/Clitoris,Prostate/Point P,Anulingus/Cunnilingus,Branlette/Branlette espagnole,Deep throat/Gorge profonde,Fétichisme des pieds/Fétichisme du latex,Latex/Cuir,Shibari/Bondage,Cravache/Martinet,Menottes/Cordes,Bâillon/Bandeau,Collier/Laisse,Pinces à seins/Pinces à linge,Cire chaude/Glaçon,Plug anal/Boules de geisha,Dildo/Gode,Sextoy connecté/Vibro,Strip poker/Action vérité,Jeux de rôle/Cosplay érotique,Dirty talk/Sexto,Échangisme/Libertinage,Sugar daddy/Escort,Escort/Prostituée,Plan cul/Sexfriend,Sodomie/Anal,Missionnaire/Levrette inversée,Sexe oral/Sexe anal,Gode ceinture/Gode vibrant,Masturbation masculine/Masturbation féminine,Orgasme/Fontaine,Pipe/Gorge profonde,Fouet/Fessée,Cagoule en cuir/Masque en latex,Voyeur/Exhibitionniste,Libertin/Voyeur",
+"pimente-difficile":"Fellation/Pipe,Cunnilingus/Broute-minou,Sodomie/Anal,Doigtage/Masturbation,Squirting/Éjaculation féminine,Bite/Queue,Chatte/Vagin,Seins/Nichons,Fesses/Cul,Couilles/Testicules,Clitoris/Vulve,Zizi/Bite,Sperme/Foutre,Sodomie/Pénétration anale,Plug anal/Plug vibrant,Gode/Godemichet,Vibro/Gode,Cage de chasteté/Ceinture de chasteté,Dominatrice/Mistress,Maître/Daddy,Soumis/Esclave,Fouet/Cravache,Fessée/Flagellation,Pinces/Clamps,Masochiste/Sadique,Sado/Maso,Libertin/Échangiste,Swinger/Libertin,Polyamour/Libertinage,Plan cul/Plan d'un soir,Triolisme/Plan à trois,Gang bang/Partouze,Orgie/Partouze,Pornstar/Actrice X,Hentai/Manga érotique,Yaoi/Yuri,Prostituée/Escort girl,Maison close/Bordel,Strip-tease/Danse érotique,Lap dance/Pole dance,Dick pic/Nudes,Position du 69/Position du lotus,Éjaculation précoce/Panne,Fétichisme/Domination,Cuir/Latex,Éjaculation/Orgasme,Cul/Anus,Soixante-neuf/Levrette,Branlette/Masturbation,Gode/Plug"};
+for(const k in Z){const[t,d]=k.split("-");Z[k].split(",").forEach(p=>{const[a,b]=p.split("/");PAIRS.push({id:_i++,wordA:a,wordB:b,difficulty:d,theme:t})})}
+const AV=["👻","🎭","🔥","🦄","👑","🍹","🌶️","⚡","🐙","💀","🕶️","🎧"];
+const DEF={players:[],sel:[],cfg:{und:1,white:true,turns:2,vote:"direct",diff:"moyen",themes:["tout"],noWF:true},used:[],presets:[],stats:{},last:null};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("uc")||"{}"))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+const save=()=>{try{localStorage.setItem("uc",JSON.stringify(S))}catch(e){}};S.custom=S.custom||[];
+let V="home",G=null,draft={av:AV[0],photo:null},show=false,msg="";
+const $=document.getElementById("app");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const P=id=>S.players.find(p=>p.id==id)||{name:"?",av:"👻"};
+const av=(p,c="")=>p.photo?`<div class="av ${c}" style="background-image:url(${p.photo})"></div>`:`<div class="av ${c}">${p.av||"👻"}</div>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"").replace(/[sx]$/,"");
+const go=v=>{V=v;show=false;msg="";M=null;clearInterval(TM);if(v=="talk")startT();draw();window.scrollTo(0,0)};
+const roleName={civil:"Civil",under:"Undercover",white:"Mr. White"};
+
+function draw(){$.innerHTML=VIEWS[V]()+(M?`<div class="md"><div class="card c"><p>${esc(M.t)}</p>${M.inp?'<input type="text" id="mi"><br><br>':""}<div class="row"><button class="btn g" onclick="M=null;draw()">Non</button><button class="btn" onclick="mok()">Oui</button></div></div></div>`:"")}
+function eligible(){const c=S.cfg;let l=[...PAIRS,...S.custom].filter(p=>p.difficulty==c.diff&&c.themes.includes(p.theme));let un=l.filter(p=>!S.used.includes(p.id));if(!un.length){S.used=S.used.filter(i=>!l.some(p=>p.id==i));un=l}return un}
+function chk(){const n=S.sel.length,c=S.cfg,w=c.white?1:0;if(n<3||n>20)return"Choisis entre 3 et 20 joueurs.";if(n-c.und-w<=c.und+w)return"Les Civils doivent rester majoritaires.";if(!c.themes.length)return"Choisis un thème.";return""}
+function start(){const e=chk();if(e){msg=e;return draw()}const c=S.cfg,pr=eligible(),pair=pr[Math.random()*pr.length|0];S.used.push(pair.id);S.last=JSON.parse(JSON.stringify(c));save();
+const flip=Math.random()<.5,cw=flip?pair.wordA:pair.wordB,uw=flip?pair.wordB:pair.wordA;
+let roles=[];S.sel.forEach(id=>roles.push({id,role:"civil",alive:true}));let ix=shuf(roles.map((_,i)=>i));for(let i=0;i<c.und;i++)roles[ix[i]].role="under";if(c.white)roles[ix[c.und]].role="white";
+roles.forEach(r=>r.word=r.role=="civil"?cw:r.role=="under"?uw:"");
+roles=shuf(roles);let ord=shuf(roles);if(c.noWF&&c.white){let t=0;while(ord[0].role=="white"&&t++<50)ord=shuf(ord)}
+G={roles,ord,cw,uw,di:0,step:0,rd:1,vi:0,votes:{},out:null,win:null,tie:false};go("deal")}
+const alive=()=>G.ord.filter(r=>r.alive);
+function checkWin(){const a=alive(),ci=a.filter(r=>r.role=="civil").length,im=a.length-ci;if(!im)return"civils";if(ci<=1)return"imps";return null}
+function eliminate(id){const r=G.roles.find(x=>x.id==id);r.alive=false;G.out=r;go("reveal")}
+function endGame(w){G.win=w;G.roles.forEach(r=>{const s=S.stats[r.id]||(S.stats[r.id]={w:0,p:0,pts:0}),win=w=="civils"?r.role=="civil":w=="white"?r.role=="white":r.role!="civil";r.pts=!win?0:w=="white"?6:r.role=="civil"?2:r.role=="under"?4:3;if(win&&w!="white"&&r.alive)r.pts++;s.p++;if(win)s.w++;s.pts=(s.pts||0)+r.pts});G.rank=[...G.roles].sort((a,b)=>b.pts-a.pts||b.alive-a.alive);save();go("end");confetti()}
+function confetti(){for(let i=0;i<34;i++){const d=document.createElement("div");d.className="cf";d.textContent=["🎉","✨","💜","💚","🔥"][i%5];d.style.left=Math.random()*100+"vw";d.style.animationDelay=Math.random()+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+
+const VIEWS={
+home(){const used=S.used.length;return`<h1>Under<br>cover</h1><p class="mu">Le jeu du mot secret. Un seul téléphone, une bande de potes.</p>
+<button class="btn" onclick="go('setup')">🎭 Nouvelle partie</button>
+${S.last&&S.sel.length>=3?`<button class="btn l" onclick="S.cfg=JSON.parse(JSON.stringify(S.last));start()">⚡ Rejouer avec les mêmes réglages</button>`:""}
+<button class="btn g" onclick="go('players')">👥 Joueurs (${S.players.length})</button>
+<button class="btn g" onclick="go('words')">📚 Mots (${PAIRS.length+S.custom.length} paires)</button>
+<div class="card"><h3>Classement général</h3><p class="mu" style="margin:0 0 8px">Civil gagnant 2 pts · Undercover gagnant 4 · Mr. White 3 (6 en solo) · +1 si survivant</p>${S.players.filter(p=>S.stats[p.id]).sort((a,b)=>(S.stats[b.id].pts||0)-(S.stats[a.id].pts||0)).map(p=>`<div class="row sp" style="margin:6px 0"><div class="row">${av(p)}<b>${esc(p.name)}</b></div><span class="mu"><b style="color:var(--l)">${S.stats[p.id].pts||0} pts</b> · ${S.stats[p.id].w} vict. / ${S.stats[p.id].p} parties</span></div>`).join("")||'<span class="mu">Joue une partie pour voir les scores.</span>'}</div>
+<div class="card mu row sp"><span>${used} / ${PAIRS.length+S.custom.length} paires jouées</span><button class="chip" onclick="ask('Réinitialiser l\'historique des mots ?',()=>{S.used=[];save();draw()})">Réinitialiser</button></div>`},
+players(){return`<h2>Joueurs</h2>
+<div class="card"><input type="text" id="pn" maxlength="14" placeholder="Pseudo"><p class="mu">La photo ou l'avatar se choisit en découvrant sa carte, au début de la partie.</p>
+
+<button class="btn" onclick="addP()">Ajouter</button><div class="mu" id="pe"></div></div>
+${S.players.map(p=>`<div class="card row sp">${av(p)}<b style="flex:1">${esc(p.name)}</b><button class="chip" onclick="askDel('${p.id}')">Supprimer</button></div>`).join("")}
+<button class="btn g" onclick="go('home')">Retour</button>`},
+setup(){const c=S.cfg,w=c.white?1:0,n=S.sel.length;const th=[["tout","⚡ Classique"],["soiree","🍻 Soirée"],["pimente","🌶️ Pimenté +18"]];
+return`<h2>Qui joue ce soir ?</h2><div class="grid" style="margin-bottom:14px">${S.players.map(p=>`<div class="pl ${S.sel.includes(p.id)?'on':''}" onclick="tog('${p.id}')">${av(p)}${esc(p.name)}</div>`).join("")}</div>
+${S.players.length<3?`<button class="btn g" onclick="go('players')">+ Ajouter des joueurs</button>`:""}
+<div class="card"><div class="row sp"><b>Undercover</b><span class="ctr row"><button onclick="cf('und',-1)">−</button><b>${c.und}</b><button onclick="cf('und',1)">+</button></span></div>
+<div class="row sp" style="margin:10px 0"><b>Civils</b><b>${Math.max(0,n-c.und-w)}</b></div>
+<div class="row sp"><b>Mr. White</b><button class="chip ${c.white?'on':''}" onclick="S.cfg.white=!S.cfg.white;draw()">${c.white?'Activé':'Désactivé'}</button></div>
+<div class="row sp" style="margin-top:10px"><b>Tours de parole</b><span class="ctr row"><button onclick="cf('turns',-1)">−</button><b>${c.turns}</b><button onclick="cf('turns',1)">+</button></span></div>
+<h3 style="margin-top:14px">Chrono par joueur</h3><div class="row wr">${[0,15,30,45,60,90].map(s=>`<button class="chip ${(c.timer||0)==s?'on':''}" onclick="S.cfg.timer=${s};draw()">${s?s+' s':'Off'}</button>`).join("")}</div></div>
+<div class="card"><h3>Difficulté</h3><div class="row wr">${[["facile","🟢 Facile"],["moyen","🟠 Moyen"],["difficile","🔴 Difficile"]].map(([k,l])=>`<button class="chip ${c.diff==k?'on':''}" onclick="S.cfg.diff='${k}';draw()">${l}</button>`).join("")}</div>
+<h3 style="margin-top:14px">Thèmes</h3><div class="row wr">${th.map(([k,l])=>`<button class="chip ${c.themes.includes(k)?'on':''}" onclick="thm('${k}')">${l}</button>`).join("")}</div>
+${c.themes.includes("pimente")?'<p class="mu">🔞 Contenu réservé aux adultes.</p>':""}
+<h3 style="margin-top:14px">Vote</h3><div class="row wr"><button class="chip ${c.vote=='direct'?'on':''}" onclick="S.cfg.vote='direct';draw()">À voix haute</button><button class="chip ${c.vote=='secret'?'on':''}" onclick="S.cfg.vote='secret';draw()">Secret sur le téléphone</button></div>
+<div class="row sp" style="margin-top:14px"><span>Mr. White ne parle pas en premier</span><button class="chip ${c.noWF?'on':''}" onclick="S.cfg.noWF=!S.cfg.noWF;draw()">${c.noWF?'Oui':'Non'}</button></div></div>
+<div class="card"><h3>Réglages sauvegardés</h3><div class="row wr">${S.presets.map((p,i)=>`<button class="chip" onclick="S.cfg=JSON.parse(JSON.stringify(S.presets[${i}].cfg));draw()">${esc(p.name)}</button>`).join("")||'<span class="mu">Aucun pour l\'instant</span>'}</div>
+<button class="btn g s" style="margin-top:10px" onclick="ask('Nom de la configuration ?',n=>{if(n){S.presets.push({name:n,cfg:JSON.parse(JSON.stringify(S.cfg))});save();draw()}},1)">Sauvegarder cette configuration</button></div>
+${msg?`<p style="color:var(--o)">${msg}</p>`:""}<button class="btn" onclick="start()">Lancer la partie</button><button class="btn g" onclick="go('home')">Retour</button>`},
+deal(){const r=G.roles[G.di],p=P(r.id);if(!show)return`<div class="c" style="padding-top:40px"><p class="mu">Passe le téléphone à</p>${av(p,"b")}<h2>${esc(p.name)}</h2><p class="mu">Joueur ${G.di+1} / ${G.roles.length}</p><button class="btn" onclick="show=true;draw()">Voir mon mot</button></div>`;
+return`<div class="c" style="padding-top:40px">${av(p,"b")}${r.role=="white"?`<h2 style="color:var(--r)">Tu es Mr. White</h2><p>Tu n'as pas de mot : écoute bien les autres et bluffe !</p>`:`<p class="mu">Ton mot secret</p><div class="word">${esc(r.word)}</div>`}<div class="row wr" style="justify-content:center;margin:0 0 14px">${AV.map(a=>`<div class="av" style="width:38px;height:38px;font-size:19px" onclick="setAv('${r.id}','${a}')">${a}</div>`).join("")}<label class="chip">📷 Photo<input type="file" accept="image/*" capture="user" hidden onchange="photo(this,'${r.id}')"></label><label class="chip">🖼️ Galerie<input type="file" accept="image/*" hidden onchange="photo(this,'${r.id}')"></label></div><button class="btn l" onclick="G.di++;show=false;G.di>=G.roles.length?go('talk'):draw()">J'ai mémorisé, cacher</button></div>`},
+talk(){const a=alive(),T=S.cfg.turns,tot=a.length*T,done=G.step>=tot,t=Math.min(T,Math.floor(G.step/a.length)+1),cur=a[G.step%a.length];
+return`<h2>Manche ${G.rd} · Tour ${t} / ${T}</h2><p class="mu">Chacun donne un indice à son tour, à voix haute.</p>${S.cfg.timer&&!done?`<div class="word" id="tl" style="text-align:center;margin:8px 0">${tl}</div>`:""}
+${a.map(r=>`<div class="card row ${!done&&r==cur?'cur':''}" style="padding:9px">${av(P(r.id))}<b>${esc(P(r.id).name)}</b></div>`).join("")}
+${done?`<button class="btn" onclick="G.vi=0;G.votes={};go('vote')">Passer au vote</button>`:`<button class="btn" onclick="G.step++;startT();draw()">${esc(P(cur.id).name)} a parlé</button>`}`},
+vote(){const a=alive();if(S.cfg.vote=="direct")return`<h2>Qui éliminer ?</h2><p class="mu">Débattez, puis touchez le joueur désigné.</p><div class="grid">${a.map(r=>`<div class="pl" onclick="ask('Éliminer '+P('${r.id}').name+' ?',()=>eliminate('${r.id}'))">${av(P(r.id))}${esc(P(r.id).name)}</div>`).join("")}</div>`;
+const v=a[G.vi],p=P(v.id);if(!show)return`<div class="c" style="padding-top:40px"><p class="mu">Vote secret · passe le téléphone à</p>${av(p,"b")}<h2>${esc(p.name)}</h2><button class="btn" onclick="show=true;draw()">Je vote</button></div>`;
+return`<h2 class="c">${esc(p.name)}, qui éliminer ?</h2><div class="grid">${a.filter(r=>r!=v).map(r=>`<div class="pl" onclick="castVote('${r.id}')">${av(P(r.id))}${esc(P(r.id).name)}</div>`).join("")}</div>`},
+reveal(){const o=G.out,p=P(o.id);const col=o.role=="civil"?"var(--c)":o.role=="under"?"var(--o)":"var(--r)";
+return`<div class="c" style="padding-top:30px">${G.tie?'<p class="mu">Égalité : le sort a tranché.</p>':""}${av(p,"b")}<h2>${esc(p.name)} est éliminé</h2><div class="word" style="color:${col};text-shadow:0 0 30px ${col}">${roleName[o.role]}</div>
+${o.role=="white"?`<p>Dernière chance : devine le mot des Civils.</p><input type="text" id="gs" placeholder="Ton mot"><br><br><button class="btn l" onclick="guess()">Valider</button>`:`<button class="btn" onclick="next()">Continuer</button>`}</div>`},
+end(){const w=G.win,t=w=="civils"?"Les Civils gagnent !":w=="white"?"Mr. White gagne seul !":"Les imposteurs gagnent !";
+return`<div class="c"><h1 style="font-size:32px;margin-top:20px">🏆 ${t}</h1><p>Mot des Civils : <b style="color:var(--l)">${esc(G.cw)}</b><br>Mot des Undercover : <b style="color:var(--o)">${esc(G.uw)}</b></p></div>
+<div class="row" style="align-items:flex-end;justify-content:center;gap:8px;margin:18px 0">${[1,0,2].map(i=>{const r=G.rank[i];if(!r)return"";return`<div class="c" style="width:30%"><div class="row" style="justify-content:center">${av(P(r.id))}</div><b>${esc(P(r.id).name)}</b><div style="height:${[130,95,70][i]}px;margin-top:6px;border-radius:12px 12px 0 0;background:linear-gradient(${["var(--l),var(--c)","var(--v),var(--r)","var(--o),var(--r)"][i]});color:#09090B;font-weight:800;padding-top:8px">${["🥇","🥈","🥉"][i]}<br>+${r.pts} pts</div></div>`}).join("")}</div>
+${G.roles.map(r=>`<div class="card row sp" style="padding:9px"><div class="row ${r.alive?'':'dead'}">${av(P(r.id))}<b>${esc(P(r.id).name)}</b></div><span class="mu">${roleName[r.role]} · +${r.pts} pts</span></div>`).join("")}
+<button class="btn l" onclick="start()">Rejouer (mêmes réglages)</button><button class="btn g" onclick="go('home')">Accueil</button>`}};
+
+function keep(){const e=document.getElementById("pn");if(e)draft.n=e.value}
+let M=null,TM,tl=0;function startT(){clearInterval(TM);const t=S.cfg.timer||0;if(!t||V!="talk"||G.step>=alive().length*S.cfg.turns)return;tl=t;TM=setInterval(()=>{tl--;const e=document.getElementById("tl");if(e)e.textContent=tl;if(tl<=0){G.step++;startT();draw()}},1000)}function ask(t,fn,inp){M={t,fn,inp};draw()}function mok(){const m=M,v=m.inp?document.getElementById("mi").value:null;M=null;draw();m.fn(v)}function setAv(id,a){const p=P(id);p.av=a;p.photo=null;save();draw()}function askDel(id){ask('Supprimer '+P(id).name+' ?',()=>{S.players=S.players.filter(x=>x.id!=id);S.sel=S.sel.filter(x=>x!=id);save();draw()})}
+function photo(i,id){const f=i.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=300;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,300,300);P(id).photo=c.toDataURL("image/jpeg",.8);save();draw()};im.src=URL.createObjectURL(f)}
+function addP(){const n=document.getElementById("pn").value.trim();if(!n){document.getElementById("pe").textContent="Le pseudo est obligatoire.";return}const p={id:"p"+Date.now(),name:n,av:AV[Math.random()*AV.length|0],photo:null};S.players.push(p);S.sel.push(p.id);save();draw()}
+function tog(id){S.sel=S.sel.includes(id)?S.sel.filter(x=>x!=id):S.sel.length<20?[...S.sel,id]:S.sel;save();draw()}
+function cf(k,d){const m={und:[1,5],turns:1};S.cfg[k]=Math.max(1,Math.min(k=="und"?5:5,S.cfg[k]+d));draw()}
+function thm(k){const t=S.cfg.themes;S.cfg.themes=t.includes(k)?t.filter(x=>x!=k):[...t,k];draw()}
+function castVote(id){G.votes[id]=(G.votes[id]||0)+1;G.vi++;show=false;if(G.vi>=alive().length){const mx=Math.max(...Object.values(G.votes)),top=Object.keys(G.votes).filter(k=>G.votes[k]==mx);G.tie=top.length>1;eliminate(top[Math.random()*top.length|0])}else draw()}
+function guess(){const g=document.getElementById("gs").value;if(norm(g)&&norm(g)==norm(G.cw))return endGame("white");next()}
+function next(){const w=checkWin();if(w)return endGame(w);G.step=0;G.rd++;G.tie=false;go("talk")}
+let WF={t:"tout",d:"all",a:"",b:"",nt:"tout",nd:"moyen"};const TH={tout:"⚡ Classique",soiree:"🍻 Soirée",pimente:"🌶️ Pimenté +18"},DF={facile:"🟢",moyen:"🟠",difficile:"🔴"};
+VIEWS.words=()=>{const L=[...PAIRS,...S.custom].filter(p=>(WF.t=="all"||p.theme==WF.t)&&(WF.d=="all"||p.difficulty==WF.d));
+return`<h2>Tous les mots</h2>
+<div class="card"><h3>Ajouter une paire</h3><input type="text" placeholder="Mot A" value="${esc(WF.a)}" oninput="WF.a=this.value"><br><br><input type="text" placeholder="Mot B" value="${esc(WF.b)}" oninput="WF.b=this.value">
+<div class="row wr" style="margin:12px 0">${Object.keys(TH).map(k=>`<button class="chip ${WF.nt==k?'on':''}" onclick="WF.nt='${k}';draw()">${TH[k]}</button>`).join("")}</div>
+<div class="row wr" style="margin-bottom:12px">${Object.keys(DF).map(k=>`<button class="chip ${WF.nd==k?'on':''}" onclick="WF.nd='${k}';draw()">${DF[k]} ${k}</button>`).join("")}</div>
+<button class="btn" onclick="addW()">Ajouter</button><div class="mu">${esc(msg)}</div></div>
+<h3>Filtrer la liste</h3><div class="row wr" style="margin-bottom:8px">${["all",...Object.keys(TH)].map(k=>`<button class="chip ${WF.t==k?'on':''}" onclick="WF.t='${k}';draw()">${k=="all"?"Tous":TH[k]}</button>`).join("")}</div>
+<div class="row wr" style="margin-bottom:8px">${["all",...Object.keys(DF)].map(k=>`<button class="chip ${WF.d==k?'on':''}" onclick="WF.d='${k}';draw()">${k=="all"?"Tous niveaux":DF[k]+" "+k}</button>`).join("")}</div>
+<p class="mu">${L.length} paires</p>
+${L.map(p=>`<div class="card row sp" style="padding:9px"><span>${DF[p.difficulty]} ${esc(p.wordA)} <span class="mu">/</span> ${esc(p.wordB)}${p.custom?' ⭐':''}</span>${p.custom?`<button class="chip" onclick="delW('${p.id}')">✕</button>`:""}</div>`).join("")}
+<button class="btn g" onclick="go('home')">Retour</button>`};
+function addW(){const a=WF.a.trim(),b=WF.b.trim();if(!a||!b||norm(a)==norm(b)){msg="Entre deux mots différents.";return draw()}S.custom.push({id:"c"+Date.now(),wordA:a,wordB:b,difficulty:WF.nd,theme:WF.nt,custom:true});WF.a=WF.b="";msg="Paire ajoutée ✔";save();draw()}
+function delW(id){S.custom=S.custom.filter(p=>p.id!=id);save();draw()}
+draw();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
